@@ -12,8 +12,15 @@ return new class extends Migration {
             $table->text('alamat_seller');
             $table->string('telp_seller', 20);
             $table->string('email_seller')->unique();
-            $table->string('password_seller'); // password hash
-            $table->string('foto_seller')->nullable(); // optional
+            $table->string('password_seller'); // hash password
+            $table->string('foto_seller')->nullable();
+
+            // Kolom untuk payment default seller
+            $table->string('nama_bank')->nullable();
+            $table->string('no_rekening')->nullable();
+            $table->string('atas_nama')->nullable();
+            $table->string('qris_image')->nullable();
+
             $table->timestamps();
         });
     }

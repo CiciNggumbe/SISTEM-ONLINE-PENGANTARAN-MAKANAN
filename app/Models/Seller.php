@@ -11,6 +11,8 @@ class Seller extends Model
 
     protected $primaryKey = 'id_seller';
 
+    protected $table = 'sellers';
+
     protected $fillable = [
         'nama_seller',
         'alamat_seller',
@@ -18,6 +20,12 @@ class Seller extends Model
         'email_seller',
         'password_seller',
         'foto_seller',
+
+        // pembayaran
+        'nama_bank',
+        'no_rekening',
+        'atas_nama',
+        'qris_image',
     ];
 
     protected $hidden = [

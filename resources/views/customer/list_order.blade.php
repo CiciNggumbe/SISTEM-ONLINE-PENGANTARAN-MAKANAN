@@ -2,95 +2,193 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesanan Anda | FoodMate</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Pesanan Saya | FoodMate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #fffaf5;
+            background: linear-gradient(135deg, #fff1e6, #ffffff);
+            min-height: 100vh;
         }
-        .card-order {
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
+
+        .page-title {
+            font-weight: 700;
+            color: #ff6f00;
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg,#ff6f00,#ff9800);
+            color: #fff;
+            border-radius: 14px;
+            font-weight: 600;
             border: none;
+            box-shadow: 0 6px 14px rgba(255,111,0,0.45);
         }
-        .card-order img {
-            border-radius: 15px 15px 0 0;
-            height: 150px;
+
+        .btn-orange:hover {
+            opacity: .9;
+            color: #fff;
+        }
+
+        .order-card {
+            background: #fff;
+            border-radius: 22px;
+            border: none;
+            box-shadow: 0 18px 35px rgba(255,111,0,0.18);
+            overflow: hidden;
+            margin-bottom: 24px;
+            animation: fadeInUp .6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-img {
+            height: 170px;
+            width: 100%;
             object-fit: cover;
         }
-        .btn-checkout {
-            background-color: #28a745;
-            color: #fff;
-            border-radius: 12px;
+
+        .badge-status {
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 50px;
             font-weight: 600;
         }
-        .btn-checkout:hover {
-            background-color: #218838;
+
+        .badge-paid {
+            background: rgba(40,167,69,.15);
+            color: #28a745;
+        }
+
+        .badge-pending {
+            background: rgba(255,193,7,.2);
+            color: #856404;
+        }
+
+        .action-btn {
+            border-radius: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+        }
+
+        .empty-state {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 18px 35px rgba(255,111,0,0.15);
+            text-align: center;
+            max-width: 480px;
+            margin: auto;
         }
     </style>
 </head>
-<body class="p-4">
 
-<div class="container mt-4">
-    <h3 class="mb-4">🛒 Pesanan Anda</h3>
+<body class="py-4">
 
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
+<div class="container">
 
-    @if(count($orders) > 0)
-        @foreach($orders as $order)
-        <div class="card card-order">
-            <div class="row g-0">
+    {{-- HEADER --}}
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h4 class="page-title mb-0">🛒 Pesanan Saya</h4>
+
+        <a href="{{ route('customer.DashboardCustomer') }}" class="btn btn-orange">
+            ⬅ Kembali ke Dashboard
+        </a>
+    </div>
+
+    {{-- LIST PESANAN --}}
+    @forelse($orders as $order)
+        <div class="order-card">
+            <div class="row g-0 align-items-center">
+
+                {{-- GAMBAR --}}
                 <div class="col-md-4">
-                    <img src="{{ asset('images/menu/' . ($order->menu->gambar_menu ?? 'default.jpg')) }}" class="img-fluid" alt="{{ $order->menu->nama_menu ?? 'Menu' }}">
+                    <img src="{{ asset('images/menu/' . ($order->menu->gambar_menu ?? 'default.jpg')) }}"
+                         class="menu-img"
+                         alt="{{ $order->menu->nama_menu }}">
                 </div>
+
+                {{-- DETAIL --}}
                 <div class="col-md-8">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ $order->menu->nama_menu ?? '-' }}</h5>
-                        <p class="card-text mb-1">Harga: Rp {{ number_format($order->total_harga / $order->jumlah,0,',','.') }}</p>
-                        <p class="card-text mb-1">Jumlah: {{ $order->jumlah }}</p>
-                        <p class="card-text mb-1">Subtotal: Rp {{ number_format($order->total_harga,0,',','.') }}</p>
-                        <p class="card-text mb-1">Alamat: {{ $order->alamat }}</p>
-                        <p class="card-text mb-1">Biaya Pengiriman: Rp {{ number_format($order->biaya_pengiriman,0,',','.') }}</p>
-                        <p class="card-text mb-1">Biaya Layanan: Rp {{ number_format($order->biaya_layanan,0,',','.') }}</p>
-                        <p class="card-text fw-bold">Total Keseluruhan: Rp {{ number_format($order->total_keseluruhan,0,',','.') }}</p>
+                    <div class="p-4">
+
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">
+                                🍽 {{ $order->menu->nama_menu }}
+                            </h5>
+
+                            @if($order->status_order === 'paid')
+                                <span class="badge-status badge-paid">Sudah Dibayar</span>
+                            @else
+                                <span class="badge-status badge-pending">Belum Dibayar</span>
+                            @endif
+                        </div>
+
+                        <p class="mb-1">Jumlah: {{ $order->jumlah }}</p>
+
+                        <p class="fw-bold mb-3">
+                            Total: Rp {{ number_format($order->total_keseluruhan,0,',','.') }}
+                        </p>
+
+                        {{-- AKSI --}}
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            @if($order->status_order === 'pending')
+                                <a href="{{ route('customer.payment_single', $order->id_order) }}"
+                                   class="btn btn-orange action-btn btn-sm">
+                                    💳 Bayar
+                                </a>
+                            @endif
+
+                            <a href="{{ route('customer.detailOrder', $order->id_order) }}"
+                               class="btn btn-outline-primary action-btn btn-sm">
+                                📄 Detail
+                            </a>
+
+                            <form action="{{ route('customer.deleteOrder', $order->id_order) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Yakin ingin menghapus pesanan ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-outline-danger action-btn btn-sm">
+                                    🗑 Hapus
+                                </button>
+                            </form>
+
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
-        @endforeach
+    @empty
+        <div class="empty-state">
+            <h5 class="fw-bold text-warning mb-2">
+                Belum ada pesanan
+            </h5>
+            <p class="text-muted mb-4">
+                Yuk pesan makanan favoritmu sekarang 🍜
+            </p>
 
-        <div class="card p-3 mb-3">
-            <h5 class="mb-3">💳 Metode Pembayaran</h5>
-            <form action="{{ route('customer.checkout') }}" method="POST">
-                @csrf
-                <div class="mb-3">
-                    <label for="metode_pembayaran" class="form-label">Pilih Metode Pembayaran:</label>
-                    <select name="metode_pembayaran" id="metode_pembayaran" class="form-select" required>
-                        <option value="">-- Pilih --</option>
-                        <option value="cash">Cash</option>
-                        <option value="transfer">Transfer Bank</option>
-                        <option value="ewallet">e-Wallet</option>
-                    </select>
-                </div>
-
-                <input type="hidden" name="total" value="{{ $grandTotal }}">
-                <button type="submit" class="btn btn-checkout w-100">Bayar Sekarang</button>
-            </form>
+            <a href="{{ route('customer.DashboardCustomer') }}" class="btn btn-orange">
+                🏠 Kembali ke Dashboard
+            </a>
         </div>
+    @endforelse
 
-        <h5 class="text-end mb-4">Grand Total: <span class="fw-bold">Rp {{ number_format($grandTotal,0,',','.') }}</span></h5>
-    @else
-        <p class="text-center">Belum ada pesanan.</p>
-    @endif
-
-    <a href="{{ route('customer.DashboardCustomer') }}" class="btn btn-secondary w-100">Kembali</a>
 </div>
 
 </body>

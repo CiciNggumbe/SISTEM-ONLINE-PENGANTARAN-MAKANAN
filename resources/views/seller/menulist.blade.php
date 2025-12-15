@@ -151,7 +151,7 @@
             <h2>📋 Daftar Menu — {{ $seller->nama_seller }}</h2>
 
             <div style="display:flex; gap:12px;">
-                <a href="{{ route('DashboardSeller') }}" class="btn-main btn-back">
+                <a href="{{ route('seller.dashboard') }}" class="btn-main btn-back">
                     <i class="fa fa-arrow-left"></i> Kembali
                 </a>
 

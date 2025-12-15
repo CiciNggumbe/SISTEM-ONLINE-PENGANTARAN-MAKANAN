@@ -9,7 +9,7 @@ class DetailOrder extends Model
 {
     use HasFactory;
 
-    protected $table = 'Detail order'; // Nama dengan spasi
+    protected $table = 'detail_orders'; // disarankan pakai underscore, hindari spasi
     protected $primaryKey = 'id_detailorder';
     public $timestamps = false;
 
@@ -19,33 +19,27 @@ class DetailOrder extends Model
         'total_orderan',
     ];
 
-    // Relasi: Detail ini milik 1 Menu
-    public function menu()
-    {
-        return $this->belongsTo(Menu::class, 'id_menu', 'id_menu');
-    }
-
-    // Relasi: Detail ini milik 1 Order
+    // Relasi ke Menu
     public function order()
-    {
-        return $this->belongsTo(Order::class, 'id_order', 'id_order');
-    }
+{
+    return $this->belongsTo(Order::class, 'id_order');
+}
 
-    // Relasi: 1 Detail Order punya banyak Payment
-    public function payments()
-    {
-        return $this->hasMany(Payment::class, 'id_detailorder', 'id_detailorder');
-    }
+public function menu()
+{
+    return $this->belongsTo(Menu::class, 'id_menu');
+}
 
-    // Relasi: 1 Detail Order punya banyak Diskon
+public function payments()
+{
+    return $this->hasMany(Payment::class, 'id_detailorder');
+}
+
+
+    // Relasi ke Diskon
     public function diskons()
     {
         return $this->hasMany(Diskon::class, 'id_detail_order', 'id_detailorder');
     }
-
-    // Relasi: 1 Detail Order punya banyak Driver (Penugasan)
-    public function drivers()
-    {
-        return $this->hasMany(Driver::class, 'id_detail_order', 'id_detailorder');
-    }
+    
 }

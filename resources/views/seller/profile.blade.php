@@ -176,7 +176,8 @@
     <!-- TOP NAV -->
     <div class="top-nav">
         <h2>Profil Seller</h2>
-        <a href="{{ route('DashboardSeller') }}" class="btn-back"><i class="fa fa-arrow-left"></i> Kembali ke dashboard</a>
+      <a href="{{ route('seller.dashboard') }}" class="btn-back"><i class="fa fa-arrow-left"></i> Kembali ke dashboard</a>
+
     </div>
 
     <!-- CONTENT -->
@@ -184,8 +185,9 @@
         <div class="profile-card">
             <!-- FOTO PROFIL -->
             <div style="text-align: center;">
-                <img src="{{ $seller->foto_seller ? asset('sellers/'.$seller->foto_seller) : asset('default/default-profile.png') }}"
-                     class="profile-img" alt="Foto Profil">
+            <img src="{{ $seller->foto_seller ? asset('sellers/'.$seller->foto_seller) : asset('default/default-profile.png') }}"
+class="profile-img" alt="Foto Profil">
+
 
                 <h2>{{ $seller->nama_seller }}</h2>
                 <p>{{ $seller->email_seller }}</p>

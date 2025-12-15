@@ -15,6 +15,7 @@ return new class extends Migration
             $table->string('password_customer');
             $table->text('alamat_customer');
             $table->string('telp_customer', 20);
+            $table->string('foto_customer')->nullable(); // <-- kolom foto ditambahkan
             $table->timestamps();
         });
     }

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | FoodMate</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-
     <style>
         body { font-family: 'Poppins', sans-serif; background-color: #fffaf5; margin: 0; }
         .sidebar { position: fixed; top: 0; left: 0; width: 230px; height: 100vh; background-color: #ff8c42; color: #fff; display: flex; flex-direction: column; padding: 30px 0; }
@@ -20,18 +18,18 @@
         .btn-order { background-color: #ff5722; color: #fff; border: none; width: 100%; font-weight: 600; border-radius: 10px; }
     </style>
 </head>
-
 <body>
 
     <!-- SIDEBAR -->
     <div class="sidebar">
-        <h4 class="text-center">FoodMate</h4>
-        <a href="#" class="active">🏠 Beranda</a>
-        <a href="{{ route('customer.listOrder') }}">📦 Pesanan</a>
-        <a href="#">💳 Pembayaran</a>
-        <a href="#">⚙ Pengaturan</a>
-        <a href="{{ url('/logout') }}">🚪 Keluar</a>
-    </div>
+    <h4 class="text-center">FoodMate</h4>
+    <a href="{{ route('customer.DashboardCustomer') }}" class="{{ request()->routeIs('customer.dashboard') ? 'active' : '' }}">🏠 Beranda</a>
+    <a href="{{ route('customer.listOrder') }}">📦 Pesanan</a>
+    <a href="{{ route('customer.statusPesanan') }}" class="{{ request()->routeIs('customer.statusPesanan') ? 'active' : '' }}">🛵 Status Pesanan</a>
+    <a href="{{ route('customer.profile') }}" class="{{ request()->routeIs('customer.profile') ? 'active' : '' }}">⚙ Profil</a>
+    <a href="{{ url('/logout') }}">🚪 Keluar</a>
+</div>
+
 
     <!-- TOPBAR -->
     <div class="topbar">

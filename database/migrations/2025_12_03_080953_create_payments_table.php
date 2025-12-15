@@ -8,9 +8,10 @@ return new class extends Migration {
     public function up(): void {
         Schema::create('payments', function (Blueprint $table) {
             $table->id('id_payment');
-            $table->unsignedBigInteger('id_detailorder');
-            $table->string('metode_pemb', 50);
-            $table->decimal('diskon', 10, 2)->nullable();
+            $table->unsignedBigInteger('id_detailorder'); // FK ke detail_orders
+            $table->enum('metode_pemb', ['cash','transfer','qris']);
+            $table->string('bukti_transfer')->nullable();
+            $table->enum('status', ['menunggu','dibayar','disetujui'])->default('menunggu');
             $table->decimal('ongkos_kirim', 10, 2);
             $table->decimal('total_harga', 12, 2);
             $table->timestamps();

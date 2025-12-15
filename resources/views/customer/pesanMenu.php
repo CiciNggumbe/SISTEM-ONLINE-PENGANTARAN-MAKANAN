@@ -50,7 +50,7 @@
             <p>Stok: {{ $menu->stok_menu ?? '-' }}</p>
 
             <!-- Form pesan menu -->
-            <form action="{{ route('customer.pesanMenu', $menu->id_menu) }}" method="POST" class="mt-3">
+            <form action="{{ route('customer.pesanan', $menu->id_menu) }}" method="POST" class="mt-3">
                 @csrf
                 <div class="mb-3">
                     <label for="jumlah" class="form-label">Jumlah</label>

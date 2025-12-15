@@ -36,15 +36,15 @@ class SessionController extends Controller
 }
 
     // Logout
-    public function logout()
-    {
-        auth()->logout();
-        return redirect('/login');
-    }
+   public function logout(Request $request)
+{
+    $request->session()->forget('id_customer');
+    return redirect('/login')->with('success', 'Anda telah logout.');
+}
 
     public function showLoginSeller() {
-        if (session('seller_id')) return redirect()->route('DashboardSeller');
-        return view('seller/loginSeller');
+        if (session('id_seller')) return redirect()->route('seller.dashboard');
+        return view('seller.loginSeller');
     }
 
     public function loginSeller(Request $request) {
@@ -56,15 +56,15 @@ class SessionController extends Controller
         $seller = Seller::where('email_seller', $request->email_seller)->first();
 
         if ($seller && Hash::check($request->password, $seller->password_seller)) {
-            $request->session()->put('seller_id', $seller->id_seller);
-            return redirect()->route('DashboardSeller')->with('success', 'Selamat datang kembali!');
-        }
+    $request->session()->put('id_seller', $seller->id_seller);
+    return redirect()->route('seller.dashboard')->with('success', 'Selamat datang kembali!');
+}
 
         return back()->with('error', 'Email atau password salah!')->withInput();
     }
 
     public function logoutSeller(Request $request) {
-        $request->session()->forget('seller_id');
+        $request->session()->forget('id_seller');
         return redirect()->route('loginSeller')->with('success', 'Anda telah logout.');
     }
 }

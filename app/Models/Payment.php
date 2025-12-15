@@ -9,19 +9,21 @@ class Payment extends Model
 {
     use HasFactory;
 
-    protected $table = 'Payment';
+    protected $table = 'payments';
     protected $primaryKey = 'id_payment';
-    public $timestamps = false;
+    public $timestamps = true; 
 
     protected $fillable = [
-        'id_detailorder', // Berubah dari id_order
-        'metode_pemb',
-        'diskon',
-        'ongkos_kirim',
-        'total_harga',
-    ];
+    'id_order',
+    'id_detailorder',
+    'id_seller',
+    'metode_pemb',
+    'ongkos_kirim',
+    'total_harga',
+    'bukti_transfer',
+];
 
-    // Relasi: Payment ini milik 1 Detail Order
+    // Relasi ke DetailOrder
     public function detailOrder()
     {
         return $this->belongsTo(DetailOrder::class, 'id_detailorder', 'id_detailorder');
