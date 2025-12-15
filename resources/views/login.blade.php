@@ -2,38 +2,42 @@
 <html lang="id">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login | Sistem Pemesanan Makanan</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Customer | FoodMate</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: "Poppins", sans-serif;
-      background: linear-gradient(135deg, #ff9966, #ff5e62);
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background: url("{{ asset('images/latar6.jpg') }}") no-repeat left center fixed;
+      background-size: cover;
       height: 100vh;
-      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8%;
     }
 
     .login-container {
-      background-color: #fff;
-      border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      width: 380px;
-      padding: 40px;
+      margin-right: 60px;
+      background: rgba(255, 218, 179, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      width: 400px;
+      padding: 40px 45px;
       text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
       animation: fadeIn 0.8s ease;
+      border: 1px solid rgba(255, 210, 170, 0.5);
     }
 
     @keyframes fadeIn {
@@ -48,8 +52,8 @@
       }
     }
 
-    .login-container h2 {
-      color: #ff5e62;
+    h2 {
+      color: #e67e22;
       margin-bottom: 25px;
       font-weight: 600;
     }
@@ -57,7 +61,7 @@
     form {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
 
     .input-group {
@@ -69,105 +73,123 @@
       top: 50%;
       left: 12px;
       transform: translateY(-50%);
-      color: #ff5e62;
+      color: #e67e22;
     }
 
     input {
       width: 100%;
       padding: 12px 12px 12px 38px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
+      border-radius: 10px;
+      border: 1px solid #f5cba7;
+      background: rgba(255, 255, 255, 0.9);
       font-size: 14px;
       transition: all 0.3s ease;
     }
 
     input:focus {
-      border-color: #ff5e62;
+      border-color: #e67e22;
       outline: none;
-      box-shadow: 0 0 6px rgba(255, 94, 98, 0.4);
+      box-shadow: 0 0 6px rgba(230, 126, 34, 0.3);
+      background: #fffdf9;
     }
 
     button {
-      background-color: #ff5e62;
+      background-color: #ff7043;
       color: white;
       border: none;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 16px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: 0.3s ease;
       font-weight: 500;
     }
 
     button:hover {
-      background-color: #ff3b47;
+      background-color: #ff5722;
       transform: scale(1.03);
     }
 
-    .register-link {
+    .register-link,
+    .home-link {
       margin-top: 15px;
       font-size: 14px;
     }
 
-    .register-link a {
-      color: #ff5e62;
-      text-decoration: none;
+    a {
+      color: #e67e22;
       font-weight: 600;
+      text-decoration: none;
     }
 
-    .register-link a:hover {
+    a:hover {
       text-decoration: underline;
     }
 
-    .Home-link {
-      margin-top: 15px;
+    .alert {
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
       font-size: 14px;
     }
 
-    .Home-link a {
-      color: #ff5e62;
-      text-decoration: none;
-      font-weight: 600;
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
     }
 
-    .Home-link a:hover {
-      text-decoration: underline;
+    @media (max-width: 900px) {
+      body {
+        justify-content: center;
+        padding: 0 20px;
+        background-position: center;
+      }
+
+      .login-container {
+        width: 90%;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <div class="login-container">
-    <h2>Login</h2>
+
+    <h2>Login Customer</h2>
 
     @if ($errors->any())
-      <div style="color: red; margin-bottom: 10px;">
+      <div class="alert alert-error">
         {{ $errors->first() }}
       </div>
     @endif
 
     <form action="{{ route('login') }}" method="POST">
       @csrf
+
       <div class="input-group">
         <i class="fa fa-envelope"></i>
-        <input type="email" name="email_customer" placeholder="Email" required />
+        <input type="email" name="email_customer" placeholder="Email" required>
       </div>
 
       <div class="input-group">
         <i class="fa fa-lock"></i>
-        <input type="password" name="password_customer" placeholder="Password" required />
+        <input type="password" name="password_customer" placeholder="Password" required>
       </div>
 
-      <button type="submit"><i class="fa fa-sign-in-alt"></i> Masuk</button>
+      <button type="submit">Masuk</button>
     </form>
 
     <div class="register-link">
       Belum punya akun? <a href="{{ url('/register') }}">Daftar di sini</a>
     </div>
-    <div class="Home-link">
+
+    <div class="home-link">
       Kembali ke <a href="{{ url('/Home') }}">Beranda</a>
     </div>
+
   </div>
+
 </body>
 
 </html>

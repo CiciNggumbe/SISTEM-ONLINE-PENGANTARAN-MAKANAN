@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daftar Akun Baru | Sistem Pemesanan Makanan</title>
+  <title>Daftar Customer | FoodMate</title>
 
   <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 
     body {
       font-family: "Poppins", sans-serif;
-      background: url("{{ asset('images/latar.jpg') }}") no-repeat left center fixed;
+      background: url("{{ asset('images/latar6.jpg') }}") no-repeat left center fixed;
       background-size: cover;
       height: 100vh;
       display: flex;
@@ -29,11 +29,12 @@
     }
 
     .register-container {
-      background: rgba(255, 248, 240, 0.85);
+      margin-right: 60px;
+      background: rgba(255, 214, 170, 0.85);
       backdrop-filter: blur(8px);
       border-radius: 30px;
       width: 400px;
-      padding: 40px 45px;
+      padding: 15px 30px;
       text-align: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
       animation: fadeIn 0.8s ease;
@@ -45,7 +46,6 @@
         opacity: 0;
         transform: translateY(-10px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
@@ -110,6 +110,19 @@
       transform: scale(1.03);
     }
 
+    .errors {
+      color: red;
+      text-align: left;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .success {
+      color: green;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
     .login-link,
     .home-link {
       margin-top: 15px;
@@ -126,19 +139,6 @@
       text-decoration: underline;
     }
 
-    .errors {
-      color: red;
-      text-align: left;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
-    .success {
-      color: green;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
     @media (max-width: 900px) {
       body {
         justify-content: center;
@@ -147,28 +147,30 @@
       }
 
       .register-container {
-        width: 50%;
+        width: 90%;
+        margin-right: 0;
       }
     }
   </style>
 </head>
 
 <body>
+
   <div class="register-container">
-    <h2>Daftar Akun Baru</h2>
+    <h2>Daftar Customer</h2>
 
     @if ($errors->any())
-    <div class="errors">
-      <ul style="margin-left: 18px;">
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-      </ul>
-    </div>
+      <div class="errors">
+        <ul style="margin-left:18px;">
+          @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
     @endif
 
     @if(session('success'))
-    <div class="success">{{ session('success') }}</div>
+      <div class="success">{{ session('success') }}</div>
     @endif
 
     <form action="{{ route('register.store') }}" method="POST">
@@ -176,27 +178,31 @@
 
       <div class="input-group">
         <i class="fa fa-user"></i>
-        <input type="text" name="nama_customer" placeholder="Nama Customer" value="{{ old('nama_customer') }}" required />
+        <input type="text" name="nama_customer" placeholder="Nama Customer"
+          value="{{ old('nama_customer') }}" required>
       </div>
 
       <div class="input-group">
         <i class="fa fa-envelope"></i>
-        <input type="email" name="email_customer" placeholder="Email" value="{{ old('email_customer') }}" required />
+        <input type="email" name="email_customer" placeholder="Email"
+          value="{{ old('email_customer') }}" required>
       </div>
 
       <div class="input-group">
         <i class="fa fa-phone"></i>
-        <input type="text" name="telp_customer" placeholder="Nomor Telepon" value="{{ old('telp_customer') }}" required />
+        <input type="text" name="telp_customer" placeholder="Nomor Telepon"
+          value="{{ old('telp_customer') }}" required>
       </div>
 
       <div class="input-group">
         <i class="fa fa-lock"></i>
-        <input type="password" name="password_customer" placeholder="Password" required />
+        <input type="password" name="password_customer" placeholder="Password" required>
       </div>
 
       <div class="input-group">
         <i class="fa fa-lock"></i>
-        <input type="password" name="password_customer_confirmation" placeholder="Konfirmasi Password" required />
+        <input type="password" name="password_customer_confirmation"
+          placeholder="Konfirmasi Password" required>
       </div>
 
       <button type="submit">Daftar</button>
@@ -210,6 +216,6 @@
       Kembali ke <a href="{{ url('/Home') }}">Beranda</a>
     </div>
   </div>
-</body>
 
+</body>
 </html>
